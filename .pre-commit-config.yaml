@@ -1,0 +1,6 @@
+# Secret scan before every commit; run `pre-commit install` once per clone.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks

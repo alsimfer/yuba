@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yuba — Infrastructures</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%231e1b8b%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%234338ca%22/%3E%3Cstop offset=%221%22 stop-color=%22%237c3aed%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%227.5%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M7 7l9 9 9-9M16 16v9%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cg fill=%22%23fff%22 stroke=%22%23a5f3fc%22 stroke-width=%221.4%22%3E%3Ccircle cx=%227%22 cy=%227%22 r=%222.9%22/%3E%3Ccircle cx=%2225%22 cy=%227%22 r=%222.9%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.7%22/%3E%3Ccircle cx=%2216%22 cy=%2226%22 r=%222.9%22/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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" />
+<style>
+/* Same tokens as frontend/src/styles.css. */
+:root {
+  color-scheme: light;
+  --bg: #f8fafd; --surface: #ffffff; --subtle: #f1f5f9; --subtle-hover: #e2e8f0; --input-bg: #f8fafc;
+  --topbar-bg: rgba(255, 255, 255, 0.94); --border: #e6ecf2; --border-strong: #d4dde8;
+  --text: #0f172a; --text-soft: #475569; --muted: #64748b;
+  --accent: #4f46e5; --accent-soft: #eef2ff; --accent-border: #c7d2fe; --accent-ring: rgba(79, 70, 229, 0.18);
+  --primary: #4f46e5; --primary-hover: #4338ca;
+  --red-text: #b91c1c; --red-soft: #fef2f2; --red-border: #fca5a5;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05); --shadow-md: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1120; --surface: #0f172a; --subtle: #1a2437; --subtle-hover: #26334a; --input-bg: #0b1222;
+  --topbar-bg: rgba(15, 23, 42, 0.88); --border: #1e293b; --border-strong: #334155;
+  --text: #e2e8f0; --text-soft: #b6c2d3; --muted: #94a3b8;
+  --accent: #a5b4fc; --accent-soft: #1e2547; --accent-border: #3b4382; --accent-ring: rgba(129, 140, 248, 0.3);
+  --red-text: #fca5a5; --red-soft: #2e161b; --red-border: #7f2d35;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3); --shadow-md: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.45;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topbar {
+  position: sticky; top: 0; z-index: 5; height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 8px;
+  background: var(--topbar-bg); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; letter-spacing: -0.02em; }
+.spacer { flex: 1; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 15px; margin: 0 0 12px; letter-spacing: -0.01em; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-sm); }
+form.panel { padding: 18px; margin-bottom: 32px; display: grid; gap: 14px; }
+label.field { display: grid; gap: 5px; font-weight: 600; font-size: 12px; color: var(--text-soft); }
+input[type="text"] {
+  width: 100%; height: 36px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--input-bg); color: var(--text); font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+.hint { font-weight: 400; font-size: 11.5px; color: var(--muted); }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.check { display: inline-flex; align-items: center; gap: 7px; color: var(--text-soft); cursor: pointer; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 11px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-soft); cursor: pointer;
+  font: 600 12px/1 inherit; font-family: inherit; text-decoration: none;
+}
+.btn:hover { background: var(--subtle); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn:disabled { opacity: 0.55; cursor: progress; }
+.btn.icon { width: 30px; padding: 0; }
+.chip {
+  border: 1px solid var(--border-strong); background: var(--subtle); color: var(--text-soft); border-radius: 99px;
+  padding: 3px 9px; font: 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+button.chip { cursor: pointer; }
+button.chip:hover { background: var(--subtle-hover); }
+.chip.on, .chip.var { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.notice { padding: 9px 12px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent-border); }
+.error { padding: 9px 12px; border-radius: 8px; background: var(--red-soft); border: 1px solid var(--red-border); color: var(--red-text); overflow-wrap: anywhere; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.card { padding: 14px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+.card h2 { margin: 0; font-size: 14px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.card h2 a { color: var(--text); text-decoration: none; }
+.card h2 a:hover { color: var(--accent); }
+.mono { font: 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.source { color: var(--muted); }
+.meta { color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.actions { margin-top: auto; padding-top: 3px; }
+.empty { padding: 26px; text-align: center; color: var(--muted); }
+</style>
+<script nonce="__YUBA_NONCE__">
+// Before the first paint, so dark systems see no white flash.
+(() => {
+  let stored = null;
+  try { stored = localStorage.getItem("yuba.theme"); } catch { /* storage blocked */ }
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect width="24" height="24" rx="6" fill="#4f46e5"/>
+      <line x1="6.5" y1="6.5" x2="12" y2="12.5" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="17.5" y1="6.5" x2="12" y2="12.5" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="12" y1="12.5" x2="12" y2="18.2" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="6.5" cy="6.5" r="2.2" fill="#ffffff"/>
+      <circle cx="17.5" cy="6.5" r="2.2" fill="#ffffff"/>
+      <circle cx="12" cy="12.5" r="2.2" fill="#a5b4fc"/>
+      <circle cx="12" cy="18.2" r="2.2" fill="#ffffff"/>
+    </svg>
+    <span>Yuba</span>
+  </div>
+  <div class="spacer"></div>
+  <button id="theme" class="btn icon" type="button"></button>
+</header>
+<main>
+  <form id="open-form" class="panel">
+    <h1 style="margin:0">Open an infrastructure</h1>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <label class="field">Directory or repository URL
+      <input id="source" type="text" autocomplete="off" spellcheck="false" autofocus
+        placeholder="~/projects/tf-infra  or  https://gitlab.example.com/group/repo/-/tree/main/envs/prod" />
+      <span class="hint">Local path, https://…, ssh://…, git@host:org/repo, repo//subdir?ref=tag, GitHub/GitLab folder link, .zip/.tar.gz</span>
+    </label>
+    <label class="field">Var files (optional, comma-separated)
+      <input id="var-files" type="text" autocomplete="off" spellcheck="false" placeholder="tfvars/prod.tfvars" />
+    </label>
+    <div id="var-options" class="row" role="group" aria-label="Var files found in this directory" hidden></div>
+    <div class="row">
+      <label class="check"><input id="fetch" type="checkbox" /> Fetch remote modules</label>
+      <span class="spacer"></span>
+      <button id="submit" class="btn primary" type="submit">Open diagram</button>
+    </div>
+    <div id="error" class="error" role="alert" hidden></div>
+  </form>
+  <h1>Recent infrastructures</h1>
+  <ul id="recent" class="grid"></ul>
+  <div id="empty" class="panel empty" hidden>Nothing opened yet. Enter a directory or URL above, or run <code>yuba diagram &lt;dir&gt;</code>.</div>
+</main>
+<script nonce="__YUBA_NONCE__">
+"use strict";
+const DATA = /*__YUBA_HUB_DATA__*/null;
+const THEME_KEY = "yuba.theme";
+const $ = (id) => document.getElementById(id);
+
+// Theme: shared with the diagrams through localStorage.
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const ICONS = {
+  light: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  dark: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+};
+function storedTheme() {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t === "light" || t === "dark" ? t : null;
+  } catch { return null; }
+}
+let theme = document.documentElement.dataset.theme;
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  const label = `Switch to ${theme === "dark" ? "light" : "dark"} theme`;
+  $("theme").innerHTML = ICONS[theme];
+  $("theme").title = label;
+  $("theme").setAttribute("aria-label", label);
+}
+applyTheme();
+systemDark.addEventListener("change", () => {
+  if (!storedTheme()) { theme = systemDark.matches ? "dark" : "light"; applyTheme(); }
+});
+$("theme").addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem(THEME_KEY, theme); } catch { /* storage blocked: lasts until the page is closed */ }
+  applyTheme();
+});
+
+async function post(path, body) {
+  const resp = await fetch(path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+  return data;
+}
+function show(id, text) {
+  $(id).textContent = text || "";
+  $(id).hidden = !text;
+}
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// Open form
+const parseVarFiles = () => $("var-files").value.split(",").map((s) => s.trim()).filter(Boolean);
+let options = [];
+function renderOptions() {
+  const chosen = new Set(parseVarFiles());
+  $("var-options").replaceChildren(...options.map((file) => {
+    const chip = el("button", chosen.has(file) ? "chip on" : "chip", file);
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", String(chosen.has(file)));
+    chip.addEventListener("click", () => {
+      const now = parseVarFiles();
+      $("var-files").value = (now.includes(file) ? now.filter((f) => f !== file) : [...now, file]).join(", ");
+      renderOptions();
+    });
+    return chip;
+  }));
+  $("var-options").hidden = options.length === 0;
+}
+let lookup = 0;
+async function loadOptions() {
+  const source = $("source").value.trim();
+  const id = ++lookup;
+  let found = [];
+  if (/^[~./]/.test(source)) {
+    try { found = (await post("/api/hub/var-files", { source })).varFiles; } catch { /* only a suggestion */ }
+  }
+  if (id !== lookup) return;
+  options = found;
+  renderOptions();
+}
+let typing;
+$("source").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(loadOptions, 250); });
+$("var-files").addEventListener("input", renderOptions);
+let valuesFile = ""; // only set when an entry is re-opened from an error page
+$("source").addEventListener("input", () => { valuesFile = ""; });
+$("open-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const button = $("submit");
+  show("error", "");
+  button.disabled = true;
+  button.textContent = "Evaluating…";
+  try {
+    const data = await post("/api/hub/open", {
+      source: $("source").value, varFiles: parseVarFiles(), valuesFile, fetch: $("fetch").checked,
+    });
+    window.location.assign(data.url);
+  } catch (err) {
+    show("error", err.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Open diagram";
+  }
+});
+
+// Recent list
+function ago(iso) {
+  const minutes = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (!Number.isFinite(minutes)) return "";
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  if (minutes < 48 * 60) return `${Math.round(minutes / 60)} h ago`;
+  return `${Math.round(minutes / 1440)} days ago`;
+}
+function plural(n, word) { return `${n} ${word}${n === 1 ? "" : "s"}`; }
+function card(entry) {
+  const item = el("li", "panel card");
+  const title = el("h2");
+  const link = el("a", "", entry.name);
+  link.href = entry.url;
+  title.append(link);
+  const source = el("div", "mono source", entry.source);
+  item.append(title, el("div", "mono", entry.url), source);
+  if (entry.varFiles.length || entry.fetch) {
+    const badges = el("div", "row");
+    for (const file of entry.varFiles) badges.append(el("span", "chip var", file));
+    if (entry.fetch) badges.append(el("span", "chip", "remote modules"));
+    item.append(badges);
+  }
+  const { nodes, modules, edges } = entry.counts;
+  const meta = el("div", "meta", `${plural(nodes, "node")} · ${plural(modules, "module")} · ${plural(edges, "edge")} · ${ago(entry.lastOpenedAt)}`);
+  meta.title = new Date(entry.lastOpenedAt).toLocaleString();
+  const error = el("div", "error");
+  error.hidden = true;
+
+  const actions = el("div", "row actions");
+  const open = el("a", "btn primary", "Open");
+  open.href = entry.url;
+  const act = (label, busy, run) => {
+    const button = el("button", "btn", label);
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      button.textContent = busy;
+      error.hidden = true;
+      try {
+        await run();
+        await refresh();
+      } catch (err) {
+        error.textContent = err.message;
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+    return button;
+  };
+  actions.append(
+    open,
+    act("Re-evaluate", "Evaluating…", () => post(`/api${entry.url}/reload`, {})),
+    act("Remove", "Removing…", () => post("/api/hub/remove", { slug: entry.slug })),
+  );
+  item.append(meta, error, actions);
+  return item;
+}
+function renderRecent(entries) {
+  $("recent").replaceChildren(...entries.map(card));
+  $("empty").hidden = entries.length > 0;
+}
+async function refresh() {
+  const resp = await fetch("/api/hub/recent");
+  renderRecent((await resp.json()).entries);
+}
+
+renderRecent(DATA.recent);
+show("error", DATA.error);
+if (DATA.prefill) {
+  const p = DATA.prefill;
+  $("source").value = p.source;
+  $("var-files").value = p.varFiles.join(", ");
+  $("fetch").checked = p.fetch;
+  valuesFile = p.valuesFile || "";
+  if (!DATA.error) {
+    show("notice", p.credentialsRemoved
+      ? "Opened from a link. The credentials in its URL were removed; use SSH or a git credential helper. Check the source, then open it."
+      : "Opened from a link. Check the source, then open it.");
+  }
+  void loadOptions();
+  $("submit").focus();
+}
+</script>
+</body>
+</html>

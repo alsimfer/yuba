@@ -1,0 +1,114 @@
+name: Release
+
+# A `v*` tag publishes to PyPI and GitHub Releases. A manual run on a branch only builds and tests.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: false
+
+      - name: Tag must match the version in pyproject.toml
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(uv version --short)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $version in pyproject.toml"
+            exit 1
+          fi
+
+      - name: Build frontend
+        run: npm --prefix frontend ci && npm --prefix frontend run build
+      - run: uv build
+      - name: Smoke-test the wheel
+        run: scripts/smoke-wheel.sh dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  build-binaries:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux-amd64, runner: ubuntu-latest }
+          - { target: linux-arm64, runner: ubuntu-24.04-arm }
+          - { target: darwin-arm64, runner: macos-15 }
+    runs-on: ${{ matrix.runner }}
+    env:
+      BINARY: yuba-${{ matrix.target }}
+      UV_PYTHON_PREFERENCE: only-managed # built against an old glibc, unlike the runner's Python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: false
+
+      - run: npm --prefix frontend ci
+      - run: make binary BINARY="$BINARY"
+      - name: Smoke-test the binary
+        run: scripts/smoke.sh "dist/$BINARY"
+      - name: Smoke-test on Debian 12, the oldest supported glibc
+        if: runner.os == 'Linux'
+        run: docker run --rm -v "$PWD:/work:ro" -w /work debian:12-slim scripts/smoke.sh "dist/$BINARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: binary-${{ matrix.target }}
+          path: dist/yuba-${{ matrix.target }}
+          if-no-files-found: error
+
+  publish-pypi:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [build-dist, build-binaries] # a PyPI version can never be uploaded twice
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    if: github.ref_type == 'tag'
+    needs: [build-dist, build-binaries]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum yuba-* | tee SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: dist/*
+          fail_on_unmatched_files: true
+          generate_release_notes: true

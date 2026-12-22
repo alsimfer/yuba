@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend & generated output
+frontend/node_modules/
+frontend/dist/
+src/yuba/assets/index.html
+build/
+/dist/
+*.html
+!frontend/index.html
+!src/yuba/templates/hub.html
+
+# Local state & OS
+.DS_Store
+.env
+.terraform/
+*.tfstate
+*.tfstate.*
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Scratch output
+tmp/
+*.log
+
+# Local agent and tool state
+.claude/settings.local.json

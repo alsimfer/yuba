@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yuba — Infrastructure Diagram</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%221%22 x2=%221%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%231e1b8b%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%234338ca%22/%3E%3Cstop offset=%221%22 stop-color=%22%237c3aed%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%227.5%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M7 7l9 9 9-9M16 16v9%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cg fill=%22%23fff%22 stroke=%22%23a5f3fc%22 stroke-width=%221.4%22%3E%3Ccircle cx=%227%22 cy=%227%22 r=%222.9%22/%3E%3Ccircle cx=%2225%22 cy=%227%22 r=%222.9%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.7%22/%3E%3Ccircle cx=%2216%22 cy=%2226%22 r=%222.9%22/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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" />
+    <script>
+      window.__YUBA_DATA__ = /*__YUBA_DATA__*/null;
+      window.__YUBA_MODE__ = /*__YUBA_MODE__*/"static";
+      window.__YUBA_API_BASE__ = /*__YUBA_API_BASE__*/"/api";
+      window.__YUBA_HUB_URL__ = /*__YUBA_HUB_URL__*/null;
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
